@@ -21,6 +21,13 @@
 
 ---
 
+## 📸 Screenshots
+
+<p align="center">
+<a href="screenshots/01.png"><img src="screenshots/01.png" width="49%" alt="Button menu in the chat" title="Button menu in the chat"></a>
+<a href="screenshots/02.png"><img src="screenshots/02.png" width="49%" alt="The menu on the phone" title="The menu on the phone"></a>
+</p>
+
 ## 📖 About GLX Chat Menü
 
 GLX Chat Menu builds button menus for your GLX Chat, just like the ioBroker adapter telegram-menu. One tap on a button switches the light, shows the water temperature or opens the next page.

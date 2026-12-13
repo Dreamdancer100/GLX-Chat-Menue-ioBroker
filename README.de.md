@@ -21,6 +21,13 @@
 
 ---
 
+## 📸 Bildschirmfotos
+
+<p align="center">
+<a href="screenshots/01.png"><img src="screenshots/01.png" width="49%" alt="Button-Menü im Chat" title="Button-Menü im Chat"></a>
+<a href="screenshots/02.png"><img src="screenshots/02.png" width="49%" alt="Das Menü am Handy" title="Das Menü am Handy"></a>
+</p>
+
 ## 📖 Über GLX Chat Menü
 
 GLX Chat Menü baut Button-Menüs für deinen GLX Chat, so wie du es vom ioBroker-Adapter telegram-menu kennst. Ein Tipp auf einen Button schaltet das Licht, zeigt die Wassertemperatur oder öffnet die nächste Seite.
