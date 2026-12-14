@@ -1,0 +1,46 @@
+{
+  "name": "iobroker.glx-chat-menue",
+  "version": "0.3.1",
+  "description": "ioBroker GLX Chat Menü: Button-Menüs für GLX Chat mit Editor und Live-Vorschau",
+  "author": "Dreamworld GLX Tools <info@glx-tools.de>",
+  "homepage": "https://glx-tools.de",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dreamdancer100/ioBroker.glx-chat-menue.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Dreamdancer100/ioBroker.glx-chat-menue/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ioBroker",
+    "glx",
+    "chat",
+    "menu"
+  ],
+  "main": "main.js",
+  "files": [
+    "admin/",
+    "editor/",
+    "lib/",
+    "main.js",
+    "io-package.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@iobroker/adapter-core": "^3.2.3"
+  },
+  "scripts": {
+    "test": "npm run test:package",
+    "test:package": "mocha test/package --exit",
+    "test:integration": "mocha test/integration --exit"
+  },
+  "devDependencies": {
+    "@iobroker/testing": "^6.3.4",
+    "mocha": "^12.0.3"
+  }
+}
