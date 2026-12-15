@@ -97,6 +97,8 @@ Support: **info@glx-tools.de**
 ### 0.3.1 (2026-12-14)
 - Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).
 
+Older changes can be found in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
+
 ## License
 MIT License
 
