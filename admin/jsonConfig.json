@@ -1,402 +1,433 @@
 {
-    "type": "tabs",
-    "i18n": false,
-    "items": {
-        "_allgemein": {
-            "type": "panel",
-            "label": {
-                "en": "General",
-                "de": "Allgemein",
-                "ru": "Общие",
-                "pt": "Geral",
-                "nl": "Algemeen",
-                "fr": "Général",
-                "it": "Generale",
-                "es": "General",
-                "pl": "Ogólne",
-                "uk": "Загальні",
-                "zh-cn": "常规"
-            },
-            "items": {
-                "_info": {
-                    "type": "staticText",
-                    "text": {
-                        "en": "Menus are built in the menu editor: pages as a tree, buttons with the mouse, live preview, import from telegram-menu.",
-                        "de": "Menüs baust du im Menü-Editor: Seiten als Baum, Buttons per Maus, Live-Vorschau, Import aus telegram-menu.",
-                        "ru": "Меню создаются в редакторе меню: страницы деревом, кнопки мышью, живой предпросмотр, импорт из telegram-menu.",
-                        "pt": "Os menus são criados no editor de menus: páginas em árvore, botões com o rato, pré-visualização ao vivo, importação do telegram-menu.",
-                        "nl": "Menu’s maak je in de menu-editor: pagina’s als boom, knoppen met de muis, live voorbeeld, import uit telegram-menu.",
-                        "fr": "Les menus se créent dans l’éditeur : pages en arbre, boutons à la souris, aperçu en direct, import depuis telegram-menu.",
-                        "it": "I menu si creano nell’editor: pagine ad albero, pulsanti con il mouse, anteprima dal vivo, importazione da telegram-menu.",
-                        "es": "Los menús se crean en el editor: páginas en árbol, botones con el ratón, vista previa en vivo, importación desde telegram-menu.",
-                        "pl": "Menu tworzysz w edytorze: strony jako drzewo, przyciski myszą, podgląd na żywo, import z telegram-menu.",
-                        "uk": "Меню створюються в редакторі: сторінки деревом, кнопки мишею, живий перегляд, імпорт з telegram-menu.",
-                        "zh-cn": "在菜单编辑器中创建菜单：页面树、鼠标拖放按钮、实时预览、从 telegram-menu 导入。"
-                    },
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12
-                },
-                "_oeffnen": {
-                    "type": "sendTo",
-                    "command": "editorUrl",
-                    "label": {
-                        "en": "Open menu editor",
-                        "de": "Menü-Editor öffnen",
-                        "ru": "Открыть редактор меню",
-                        "pt": "Abrir editor de menus",
-                        "nl": "Menu-editor openen",
-                        "fr": "Ouvrir l’éditeur de menus",
-                        "it": "Apri l’editor dei menu",
-                        "es": "Abrir editor de menús",
-                        "pl": "Otwórz edytor menu",
-                        "uk": "Відкрити редактор меню",
-                        "zh-cn": "打开菜单编辑器"
-                    },
-                    "openUrl": true,
-                    "window": "_blank",
-                    "variant": "outlined",
-                    "newLine": true,
-                    "xs": 12,
-                    "sm": 6,
-                    "md": 4,
-                    "lg": 3
-                },
-                "chatInstance": {
-                    "type": "instance",
-                    "adapter": "glx-chat",
-                    "label": {
-                        "en": "GLX Chat instance",
-                        "de": "GLX-Chat-Instanz",
-                        "ru": "Экземпляр GLX Chat",
-                        "pt": "Instância GLX Chat",
-                        "nl": "GLX Chat-instantie",
-                        "fr": "Instance GLX Chat",
-                        "it": "Istanza GLX Chat",
-                        "es": "Instancia de GLX Chat",
-                        "pl": "Instancja GLX Chat",
-                        "uk": "Екземпляр GLX Chat",
-                        "zh-cn": "GLX Chat 实例"
-                    },
-                    "newLine": true,
-                    "xs": 12,
-                    "sm": 6,
-                    "md": 4,
-                    "lg": 3,
-                    "help": {
-                        "de": "Zu welchem Bot dieses Menü gehört. Menü .0 → GLX Chat .0, Menü .1 → GLX Chat .1 usw. Wird bei einer neuen Instanz automatisch passend gesetzt.",
-                        "en": "Which bot this menu belongs to. Menu .0 → GLX Chat .0, menu .1 → GLX Chat .1 and so on. Set automatically for a new instance."
-                    }
-                },
-                "_editor": {
-                    "type": "header",
-                    "text": {
-                        "en": "Menu editor",
-                        "de": "Menü-Editor",
-                        "ru": "Редактор меню",
-                        "pt": "Editor de menus",
-                        "nl": "Menu-editor",
-                        "fr": "Éditeur de menus",
-                        "it": "Editor dei menu",
-                        "es": "Editor de menús",
-                        "pl": "Edytor menu",
-                        "uk": "Редактор меню",
-                        "zh-cn": "菜单编辑器"
-                    },
-                    "size": 3,
-                    "newLine": true
-                },
-                "bind": {
-                    "type": "ip",
-                    "listenOnAllPorts": true,
-                    "label": {
-                        "en": "IP address (0.0.0.0 = all)",
-                        "de": "IP-Adresse (0.0.0.0 = alle)",
-                        "ru": "IP-адрес (0.0.0.0 = все)",
-                        "pt": "Endereço IP (0.0.0.0 = todos)",
-                        "nl": "IP-adres (0.0.0.0 = alle)",
-                        "fr": "Adresse IP (0.0.0.0 = toutes)",
-                        "it": "Indirizzo IP (0.0.0.0 = tutti)",
-                        "es": "Dirección IP (0.0.0.0 = todas)",
-                        "pl": "Adres IP (0.0.0.0 = wszystkie)",
-                        "uk": "IP-адреса (0.0.0.0 = усі)",
-                        "zh-cn": "IP 地址（0.0.0.0 = 全部）"
-                    },
-                    "xs": 12,
-                    "sm": 6,
-                    "md": 4,
-                    "lg": 3
-                },
-                "port": {
-                    "type": "port",
-                    "min": 1,
-                    "max": 65535,
-                    "label": {
-                        "en": "Port of the menu editor",
-                        "de": "Port des Menü-Editors",
-                        "ru": "Порт редактора меню",
-                        "pt": "Porta do editor de menus",
-                        "nl": "Poort van de menu-editor",
-                        "fr": "Port de l’éditeur de menus",
-                        "it": "Porta dell’editor dei menu",
-                        "es": "Puerto del editor de menús",
-                        "pl": "Port edytora menu",
-                        "uk": "Порт редактора меню",
-                        "zh-cn": "菜单编辑器端口"
-                    },
-                    "xs": 12,
-                    "sm": 6,
-                    "md": 4,
-                    "lg": 3,
-                    "help": {
-                        "de": "Jede Menü-Instanz braucht einen eigenen Port: .0 = 8095, .1 = 8097, .2 = 8098 … (8096 ist der Chat-Server). Wird automatisch vergeben; ist ein Port belegt, nimmt der Editor den nächsten freien.",
-                        "en": "Each menu instance needs its own port: .0 = 8095, .1 = 8097, .2 = 8098 … (8096 is the chat server). Assigned automatically; if a port is in use, the editor takes the next free one."
-                    }
-                },
-                "editorAdresse": {
-                    "type": "text",
-                    "newLine": true,
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 8,
-                    "lg": 6,
-                    "label": {
-                        "en": "Web address of the editor (optional)",
-                        "de": "Webadresse des Editors (optional)",
-                        "ru": "Web address of the editor (optional)",
-                        "pt": "Web address of the editor (optional)",
-                        "nl": "Webadres van de editor (optioneel)",
-                        "fr": "Adresse web de l'éditeur (facultatif)",
-                        "it": "Indirizzo web dell'editor (facoltativo)",
-                        "es": "Dirección web del editor (opcional)",
-                        "pl": "Adres www edytora (opcjonalnie)",
-                        "uk": "Вебадреса редактора (необов'язково)",
-                        "zh-cn": "编辑器网址（可选）"
-                    },
-                    "help": {
-                        "en": "For the link button in Admin › Instances, e.g. https://menu.example.com if the editor runs behind a reverse proxy. Empty = http://<ioBroker IP>:<port>/",
-                        "de": "Für den Link-Button unter Admin › Instanzen, z. B. https://menue.example.de, wenn der Editor hinter einem Reverse-Proxy läuft. Leer = http://<ioBroker-IP>:<Port>/",
-                        "ru": "For the link button in Admin › Instances. Empty = http://<ioBroker IP>:<port>/",
-                        "pt": "For the link button in Admin › Instances. Empty = http://<ioBroker IP>:<port>/",
-                        "nl": "Voor de linkknop onder Admin › Instanties. Leeg = http://<ioBroker-IP>:<poort>/",
-                        "fr": "Pour le bouton de lien dans Admin › Instances. Vide = http://<IP ioBroker>:<port>/",
-                        "it": "Per il pulsante link in Admin › Istanze. Vuoto = http://<IP ioBroker>:<porta>/",
-                        "es": "Para el botón de enlace en Admin › Instancias. Vacío = http://<IP ioBroker>:<puerto>/",
-                        "pl": "Dla przycisku linku w Admin › Instancje. Puste = http://<IP ioBroker>:<port>/",
-                        "uk": "Для кнопки посилання в Admin › Instances. Порожньо = http://<IP ioBroker>:<port>/",
-                        "zh-cn": "用于 Admin › 实例 中的链接按钮。留空 = http://<ioBroker IP>:<端口>/"
-                    }
-                },
-                "editorPassword": {
-                    "type": "password",
-                    "label": {
-                        "en": "Password for the editor (optional)",
-                        "de": "Passwort für den Editor (optional)",
-                        "ru": "Пароль для редактора (необязательно)",
-                        "pt": "Palavra-passe do editor (opcional)",
-                        "nl": "Wachtwoord voor de editor (optioneel)",
-                        "fr": "Mot de passe de l’éditeur (facultatif)",
-                        "it": "Password dell’editor (facoltativa)",
-                        "es": "Contraseña del editor (opcional)",
-                        "pl": "Hasło do edytora (opcjonalnie)",
-                        "uk": "Пароль редактора (необов’язково)",
-                        "zh-cn": "编辑器密码（可选）"
-                    },
-                    "help": {
-                        "en": "Recommended if other people use your network",
-                        "de": "Empfohlen, wenn andere Personen dein Netzwerk nutzen",
-                        "ru": "Рекомендуется, если вашей сетью пользуются другие",
-                        "pt": "Recomendado se outras pessoas usam a sua rede",
-                        "nl": "Aanbevolen als anderen je netwerk gebruiken",
-                        "fr": "Recommandé si d’autres personnes utilisent votre réseau",
-                        "it": "Consigliato se altre persone usano la tua rete",
-                        "es": "Recomendado si otras personas usan tu red",
-                        "pl": "Zalecane, jeśli z sieci korzystają inne osoby",
-                        "uk": "Рекомендовано, якщо мережею користуються інші",
-                        "zh-cn": "如果他人也使用你的网络，建议设置"
-                    },
-                    "repeat": false,
-                    "newLine": true,
-                    "xs": 12,
-                    "sm": 6,
-                    "md": 4,
-                    "lg": 3
-                },
-                "_sicher": {
-                    "type": "staticText",
-                    "text": {
-                        "en": "Backups of all menus are made automatically before every save (last 30) and can be loaded in the editor.",
-                        "de": "Vor jedem Speichern werden alle Menüs automatisch gesichert (die letzten 30) und lassen sich im Editor laden.",
-                        "ru": "Перед каждым сохранением все меню автоматически сохраняются (последние 30) и могут быть загружены в редакторе.",
-                        "pt": "Antes de cada gravação é feita uma cópia de todos os menus (últimas 30), que pode ser carregada no editor.",
-                        "nl": "Voor elke opslag wordt automatisch een back-up van alle menu’s gemaakt (laatste 30), te laden in de editor.",
-                        "fr": "Avant chaque enregistrement, tous les menus sont sauvegardés automatiquement (30 derniers) et peuvent être rechargés dans l’éditeur.",
-                        "it": "Prima di ogni salvataggio tutti i menu vengono salvati automaticamente (ultimi 30) e si possono caricare nell’editor.",
-                        "es": "Antes de cada guardado se hace una copia de todos los menús (últimas 30), que se puede cargar en el editor.",
-                        "pl": "Przed każdym zapisem wszystkie menu są automatycznie archiwizowane (ostatnie 30) i można je wczytać w edytorze.",
-                        "uk": "Перед кожним збереженням усі меню автоматично резервуються (останні 30) і їх можна завантажити в редакторі.",
-                        "zh-cn": "每次保存前会自动备份所有菜单（最近 30 份），可在编辑器中加载。"
-                    },
-                    "newLine": true,
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 12,
-                    "lg": 12
-                }
-            }
+  "type": "tabs",
+  "i18n": false,
+  "items": {
+    "_allgemein": {
+      "type": "panel",
+      "label": {
+        "en": "General",
+        "de": "Allgemein",
+        "ru": "Общие",
+        "pt": "Geral",
+        "nl": "Algemeen",
+        "fr": "Général",
+        "it": "Generale",
+        "es": "General",
+        "pl": "Ogólne",
+        "uk": "Загальні",
+        "zh-cn": "常规"
+      },
+      "items": {
+        "_info": {
+          "type": "staticText",
+          "text": {
+            "en": "Menus are built in the menu editor: pages as a tree, buttons with the mouse, live preview, import from telegram-menu.",
+            "de": "Menüs baust du im Menü-Editor: Seiten als Baum, Buttons per Maus, Live-Vorschau, Import aus telegram-menu.",
+            "ru": "Меню создаются в редакторе меню: страницы деревом, кнопки мышью, живой предпросмотр, импорт из telegram-menu.",
+            "pt": "Os menus são criados no editor de menus: páginas em árvore, botões com o rato, pré-visualização ao vivo, importação do telegram-menu.",
+            "nl": "Menu’s maak je in de menu-editor: pagina’s als boom, knoppen met de muis, live voorbeeld, import uit telegram-menu.",
+            "fr": "Les menus se créent dans l’éditeur : pages en arbre, boutons à la souris, aperçu en direct, import depuis telegram-menu.",
+            "it": "I menu si creano nell’editor: pagine ad albero, pulsanti con il mouse, anteprima dal vivo, importazione da telegram-menu.",
+            "es": "Los menús se crean en el editor: páginas en árbol, botones con el ratón, vista previa en vivo, importación desde telegram-menu.",
+            "pl": "Menu tworzysz w edytorze: strony jako drzewo, przyciski myszą, podgląd na żywo, import z telegram-menu.",
+            "uk": "Меню створюються в редакторі: сторінки деревом, кнопки мишею, живий перегляд, імпорт з telegram-menu.",
+            "zh-cn": "在菜单编辑器中创建菜单：页面树、鼠标拖放按钮、实时预览、从 telegram-menu 导入。"
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         },
-        "_texte": {
-            "type": "panel",
-            "label": {
-                "en": "Texts",
-                "de": "Texte",
-                "ru": "Тексты",
-                "pt": "Textos",
-                "nl": "Teksten",
-                "fr": "Textes",
-                "it": "Testi",
-                "es": "Textos",
-                "pl": "Teksty",
-                "uk": "Тексти",
-                "zh-cn": "文本"
-            },
-            "items": {
-                "textNoEntryActive": {
-                    "type": "checkbox",
-                    "label": {
-                        "en": "Send this answer",
-                        "de": "Diese Antwort senden",
-                        "ru": "Отправлять этот ответ",
-                        "pt": "Enviar esta resposta",
-                        "nl": "Dit antwoord sturen",
-                        "fr": "Envoyer cette réponse",
-                        "it": "Invia questa risposta",
-                        "es": "Enviar esta respuesta",
-                        "pl": "Wysyłaj tę odpowiedź",
-                        "uk": "Надсилати цю відповідь",
-                        "zh-cn": "发送此回复"
-                    },
-                    "xs": 12,
-                    "sm": 6,
-                    "md": 4,
-                    "lg": 3
-                },
-                "textNoEntry": {
-                    "type": "text",
-                    "label": {
-                        "en": "Answer when a button is unknown",
-                        "de": "Antwort, wenn ein Button unbekannt ist",
-                        "ru": "Ответ, если кнопка неизвестна",
-                        "pt": "Resposta quando um botão é desconhecido",
-                        "nl": "Antwoord als een knop onbekend is",
-                        "fr": "Réponse si un bouton est inconnu",
-                        "it": "Risposta se un pulsante è sconosciuto",
-                        "es": "Respuesta si un botón es desconocido",
-                        "pl": "Odpowiedź, gdy przycisk jest nieznany",
-                        "uk": "Відповідь, якщо кнопка невідома",
-                        "zh-cn": "按钮未知时的回复"
-                    },
-                    "placeholder": {
-                        "en": "Entry not found",
-                        "de": "Eintrag nicht gefunden",
-                        "ru": "Запись не найдена",
-                        "pt": "Entrada não encontrada",
-                        "nl": "Item niet gevonden",
-                        "fr": "Entrée introuvable",
-                        "it": "Voce non trovata",
-                        "es": "Entrada no encontrada",
-                        "pl": "Nie znaleziono wpisu",
-                        "uk": "Запис не знайдено",
-                        "zh-cn": "未找到条目"
-                    },
-                    "xs": 12,
-                    "sm": 6,
-                    "md": 4,
-                    "lg": 3
-                },
-                "sendMenuAfterRestart": {
-                    "type": "checkbox",
-                    "label": {
-                        "en": "Open the menu for all users after restart",
-                        "de": "Menü nach dem Neustart bei allen Benutzern öffnen",
-                        "ru": "Открывать меню у всех пользователей после перезапуска",
-                        "pt": "Abrir o menu para todos após reiniciar",
-                        "nl": "Menu na herstart bij alle gebruikers openen",
-                        "fr": "Ouvrir le menu pour tous après redémarrage",
-                        "it": "Apri il menu per tutti dopo il riavvio",
-                        "es": "Abrir el menú para todos tras reiniciar",
-                        "pl": "Otwórz menu u wszystkich po restarcie",
-                        "uk": "Відкривати меню всім після перезапуску",
-                        "zh-cn": "重启后为所有用户打开菜单"
-                    },
-                    "newLine": true,
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 6,
-                    "lg": 6
-                }
-            }
+        "_oeffnen": {
+          "type": "sendTo",
+          "command": "editorUrl",
+          "label": {
+            "en": "Open menu editor",
+            "de": "Menü-Editor öffnen",
+            "ru": "Открыть редактор меню",
+            "pt": "Abrir editor de menus",
+            "nl": "Menu-editor openen",
+            "fr": "Ouvrir l’éditeur de menus",
+            "it": "Apri l’editor dei menu",
+            "es": "Abrir editor de menús",
+            "pl": "Otwórz edytor menu",
+            "uk": "Відкрити редактор меню",
+            "zh-cn": "打开菜单编辑器"
+          },
+          "openUrl": true,
+          "window": "_blank",
+          "variant": "outlined",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
         },
-        "_bilder": {
-            "type": "panel",
-            "label": {
-                "en": "Pictures",
-                "de": "Bilder",
-                "ru": "Изображения",
-                "pt": "Imagens",
-                "nl": "Afbeeldingen",
-                "fr": "Images",
-                "it": "Immagini",
-                "es": "Imágenes",
-                "pl": "Obrazy",
-                "uk": "Зображення",
-                "zh-cn": "图片"
-            },
-            "items": {
-                "grafanaToken": {
-                    "type": "password",
-                    "label": {
-                        "en": "Grafana token (optional)",
-                        "de": "Grafana-Token (optional)",
-                        "ru": "Токен Grafana (необязательно)",
-                        "pt": "Token Grafana (opcional)",
-                        "nl": "Grafana-token (optioneel)",
-                        "fr": "Jeton Grafana (facultatif)",
-                        "it": "Token Grafana (facoltativo)",
-                        "es": "Token de Grafana (opcional)",
-                        "pl": "Token Grafana (opcjonalnie)",
-                        "uk": "Токен Grafana (необов’язково)",
-                        "zh-cn": "Grafana 令牌（可选）"
-                    },
-                    "repeat": false,
-                    "xs": 12,
-                    "sm": 6,
-                    "md": 4,
-                    "lg": 3
-                },
-                "picturesDir": {
-                    "type": "text",
-                    "label": {
-                        "en": "Folder for pictures (empty = data folder of the instance)",
-                        "de": "Ordner für Bilder (leer = Datenordner der Instanz)",
-                        "ru": "Папка для изображений (пусто = папка данных экземпляра)",
-                        "pt": "Pasta para imagens (vazio = pasta de dados da instância)",
-                        "nl": "Map voor afbeeldingen (leeg = gegevensmap van de instantie)",
-                        "fr": "Dossier des images (vide = dossier de données de l’instance)",
-                        "it": "Cartella immagini (vuoto = cartella dati dell’istanza)",
-                        "es": "Carpeta de imágenes (vacío = carpeta de datos de la instancia)",
-                        "pl": "Folder na obrazy (puste = folder danych instancji)",
-                        "uk": "Тека для зображень (порожньо = тека даних екземпляра)",
-                        "zh-cn": "图片文件夹（留空 = 实例数据文件夹）"
-                    },
-                    "newLine": true,
-                    "xs": 12,
-                    "sm": 12,
-                    "md": 8,
-                    "lg": 6
-                }
-            }
+        "chatInstance": {
+          "type": "instance",
+          "adapter": "glx-chat",
+          "label": {
+            "en": "GLX Chat instance",
+            "de": "GLX-Chat-Instanz",
+            "ru": "Экземпляр GLX Chat",
+            "pt": "Instância GLX Chat",
+            "nl": "GLX Chat-instantie",
+            "fr": "Instance GLX Chat",
+            "it": "Istanza GLX Chat",
+            "es": "Instancia de GLX Chat",
+            "pl": "Instancja GLX Chat",
+            "uk": "Екземпляр GLX Chat",
+            "zh-cn": "GLX Chat 实例"
+          },
+          "newLine": true,
+          "help": {
+            "en": "Which bot this menu belongs to. Menu .0 → GLX Chat .0, menu .1 → GLX Chat .1 and so on. Set automatically for a new instance.",
+            "de": "Zu welchem Bot dieses Menü gehört. Menü .0 → GLX Chat .0, Menü .1 → GLX Chat .1 usw. Wird bei einer neuen Instanz automatisch passend gesetzt.",
+            "ru": "К какому боту относится это меню. Меню .0 → GLX Chat .0, меню .1 → GLX Chat .1 и т. д. Для нового экземпляра задаётся автоматически.",
+            "pt": "A que bot pertence este menu. Menu .0 → GLX Chat .0, menu .1 → GLX Chat .1 e assim por diante. Definido automaticamente para uma nova instância.",
+            "nl": "Bij welke bot dit menu hoort. Menu .0 → GLX Chat .0, menu .1 → GLX Chat .1 enzovoort. Wordt bij een nieuwe instantie automatisch ingesteld.",
+            "fr": "À quel bot appartient ce menu. Menu .0 → GLX Chat .0, menu .1 → GLX Chat .1, etc. Défini automatiquement pour une nouvelle instance.",
+            "it": "A quale bot appartiene questo menu. Menu .0 → GLX Chat .0, menu .1 → GLX Chat .1 e così via. Impostato automaticamente per una nuova istanza.",
+            "es": "A qué bot pertenece este menú. Menú .0 → GLX Chat .0, menú .1 → GLX Chat .1, etc. Se ajusta automáticamente para una nueva instancia.",
+            "pl": "Do którego bota należy to menu. Menu .0 → GLX Chat .0, menu .1 → GLX Chat .1 itd. Ustawiane automatycznie dla nowej instancji.",
+            "uk": "До якого бота належить це меню. Меню .0 → GLX Chat .0, меню .1 → GLX Chat .1 і т. д. Для нового екземпляра встановлюється автоматично.",
+            "zh-cn": "此菜单属于哪个机器人。菜单 .0 → GLX Chat .0，菜单 .1 → GLX Chat .1，依此类推。新实例会自动设置。"
+          },
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "_editor": {
+          "type": "header",
+          "text": {
+            "en": "Menu editor",
+            "de": "Menü-Editor",
+            "ru": "Редактор меню",
+            "pt": "Editor de menus",
+            "nl": "Menu-editor",
+            "fr": "Éditeur de menus",
+            "it": "Editor dei menu",
+            "es": "Editor de menús",
+            "pl": "Edytor menu",
+            "uk": "Редактор меню",
+            "zh-cn": "菜单编辑器"
+          },
+          "size": 3,
+          "newLine": true
+        },
+        "bind": {
+          "type": "ip",
+          "listenOnAllPorts": true,
+          "label": {
+            "en": "IP address (0.0.0.0 = all)",
+            "de": "IP-Adresse (0.0.0.0 = alle)",
+            "ru": "IP-адрес (0.0.0.0 = все)",
+            "pt": "Endereço IP (0.0.0.0 = todos)",
+            "nl": "IP-adres (0.0.0.0 = alle)",
+            "fr": "Adresse IP (0.0.0.0 = toutes)",
+            "it": "Indirizzo IP (0.0.0.0 = tutti)",
+            "es": "Dirección IP (0.0.0.0 = todas)",
+            "pl": "Adres IP (0.0.0.0 = wszystkie)",
+            "uk": "IP-адреса (0.0.0.0 = усі)",
+            "zh-cn": "IP 地址（0.0.0.0 = 全部）"
+          },
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "port": {
+          "type": "port",
+          "min": 1,
+          "max": 65535,
+          "label": {
+            "en": "Port of the menu editor",
+            "de": "Port des Menü-Editors",
+            "ru": "Порт редактора меню",
+            "pt": "Porta do editor de menus",
+            "nl": "Poort van de menu-editor",
+            "fr": "Port de l’éditeur de menus",
+            "it": "Porta dell’editor dei menu",
+            "es": "Puerto del editor de menús",
+            "pl": "Port edytora menu",
+            "uk": "Порт редактора меню",
+            "zh-cn": "菜单编辑器端口"
+          },
+          "help": {
+            "en": "Each menu instance needs its own port: .0 = 8095, .1 = 8097, .2 = 8098 … (8096 is the chat server). Assigned automatically; if a port is in use, the editor takes the next free one.",
+            "de": "Jede Menü-Instanz braucht einen eigenen Port: .0 = 8095, .1 = 8097, .2 = 8098 … (8096 ist der Chat-Server). Wird automatisch vergeben; ist ein Port belegt, nimmt der Editor den nächsten freien.",
+            "ru": "Каждому экземпляру меню нужен свой порт: .0 = 8095, .1 = 8097, .2 = 8098 … (8096 — чат-сервер). Назначается автоматически; если порт занят, редактор берёт следующий свободный.",
+            "pt": "Cada instância do menu precisa da sua própria porta: .0 = 8095, .1 = 8097, .2 = 8098 … (8096 é o servidor de chat). Atribuída automaticamente; se uma porta estiver ocupada, o editor usa a próxima livre.",
+            "nl": "Elke menu-instantie heeft een eigen poort nodig: .0 = 8095, .1 = 8097, .2 = 8098 … (8096 is de chatserver). Wordt automatisch toegewezen; is een poort bezet, dan neemt de editor de volgende vrije.",
+            "fr": "Chaque instance de menu a besoin de son propre port : .0 = 8095, .1 = 8097, .2 = 8098 … (8096 est le serveur de chat). Attribué automatiquement ; si un port est occupé, l'éditeur prend le suivant libre.",
+            "it": "Ogni istanza del menu ha bisogno della propria porta: .0 = 8095, .1 = 8097, .2 = 8098 … (8096 è il server di chat). Assegnata automaticamente; se una porta è occupata, l'editor usa la successiva libera.",
+            "es": "Cada instancia del menú necesita su propio puerto: .0 = 8095, .1 = 8097, .2 = 8098 … (8096 es el servidor de chat). Se asigna automáticamente; si un puerto está ocupado, el editor usa el siguiente libre.",
+            "pl": "Każda instancja menu potrzebuje własnego portu: .0 = 8095, .1 = 8097, .2 = 8098 … (8096 to serwer czatu). Przydzielany automatycznie; jeśli port jest zajęty, edytor bierze następny wolny.",
+            "uk": "Кожному екземпляру меню потрібен власний порт: .0 = 8095, .1 = 8097, .2 = 8098 … (8096 — чат-сервер). Призначається автоматично; якщо порт зайнятий, редактор бере наступний вільний.",
+            "zh-cn": "每个菜单实例都需要自己的端口：.0 = 8095，.1 = 8097，.2 = 8098 …（8096 是聊天服务器）。自动分配；若端口被占用，编辑器会使用下一个空闲端口。"
+          },
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "editorAdresse": {
+          "type": "text",
+          "newLine": true,
+          "label": {
+            "en": "Web address of the editor (optional)",
+            "de": "Webadresse des Editors (optional)",
+            "ru": "Web address of the editor (optional)",
+            "pt": "Web address of the editor (optional)",
+            "nl": "Webadres van de editor (optioneel)",
+            "fr": "Adresse web de l'éditeur (facultatif)",
+            "it": "Indirizzo web dell'editor (facoltativo)",
+            "es": "Dirección web del editor (opcional)",
+            "pl": "Adres www edytora (opcjonalnie)",
+            "uk": "Вебадреса редактора (необов'язково)",
+            "zh-cn": "编辑器网址（可选）"
+          },
+          "help": {
+            "en": "For the link button in Admin › Instances, e.g. https://menu.example.com if the editor runs behind a reverse proxy. Empty = http://<ioBroker IP>:<port>/",
+            "de": "Für den Link-Button unter Admin › Instanzen, z. B. https://menue.example.de, wenn der Editor hinter einem Reverse-Proxy läuft. Leer = http://<ioBroker-IP>:<Port>/",
+            "ru": "For the link button in Admin › Instances. Empty = http://<ioBroker IP>:<port>/",
+            "pt": "For the link button in Admin › Instances. Empty = http://<ioBroker IP>:<port>/",
+            "nl": "Voor de linkknop onder Admin › Instanties. Leeg = http://<ioBroker-IP>:<poort>/",
+            "fr": "Pour le bouton de lien dans Admin › Instances. Vide = http://<IP ioBroker>:<port>/",
+            "it": "Per il pulsante link in Admin › Istanze. Vuoto = http://<IP ioBroker>:<porta>/",
+            "es": "Para el botón de enlace en Admin › Instancias. Vacío = http://<IP ioBroker>:<puerto>/",
+            "pl": "Dla przycisku linku w Admin › Instancje. Puste = http://<IP ioBroker>:<port>/",
+            "uk": "Для кнопки посилання в Admin › Instances. Порожньо = http://<IP ioBroker>:<port>/",
+            "zh-cn": "用于 Admin › 实例 中的链接按钮。留空 = http://<ioBroker IP>:<端口>/"
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 6,
+          "xl": 6
+        },
+        "editorPassword": {
+          "type": "password",
+          "label": {
+            "en": "Password for the editor (optional)",
+            "de": "Passwort für den Editor (optional)",
+            "ru": "Пароль для редактора (необязательно)",
+            "pt": "Palavra-passe do editor (opcional)",
+            "nl": "Wachtwoord voor de editor (optioneel)",
+            "fr": "Mot de passe de l’éditeur (facultatif)",
+            "it": "Password dell’editor (facoltativa)",
+            "es": "Contraseña del editor (opcional)",
+            "pl": "Hasło do edytora (opcjonalnie)",
+            "uk": "Пароль редактора (необов’язково)",
+            "zh-cn": "编辑器密码（可选）"
+          },
+          "help": {
+            "en": "Recommended if other people use your network",
+            "de": "Empfohlen, wenn andere Personen dein Netzwerk nutzen",
+            "ru": "Рекомендуется, если вашей сетью пользуются другие",
+            "pt": "Recomendado se outras pessoas usam a sua rede",
+            "nl": "Aanbevolen als anderen je netwerk gebruiken",
+            "fr": "Recommandé si d’autres personnes utilisent votre réseau",
+            "it": "Consigliato se altre persone usano la tua rete",
+            "es": "Recomendado si otras personas usan tu red",
+            "pl": "Zalecane, jeśli z sieci korzystają inne osoby",
+            "uk": "Рекомендовано, якщо мережею користуються інші",
+            "zh-cn": "如果他人也使用你的网络，建议设置"
+          },
+          "repeat": false,
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "_sicher": {
+          "type": "staticText",
+          "text": {
+            "en": "Backups of all menus are made automatically before every save (last 30) and can be loaded in the editor.",
+            "de": "Vor jedem Speichern werden alle Menüs automatisch gesichert (die letzten 30) und lassen sich im Editor laden.",
+            "ru": "Перед каждым сохранением все меню автоматически сохраняются (последние 30) и могут быть загружены в редакторе.",
+            "pt": "Antes de cada gravação é feita uma cópia de todos os menus (últimas 30), que pode ser carregada no editor.",
+            "nl": "Voor elke opslag wordt automatisch een back-up van alle menu’s gemaakt (laatste 30), te laden in de editor.",
+            "fr": "Avant chaque enregistrement, tous les menus sont sauvegardés automatiquement (30 derniers) et peuvent être rechargés dans l’éditeur.",
+            "it": "Prima di ogni salvataggio tutti i menu vengono salvati automaticamente (ultimi 30) e si possono caricare nell’editor.",
+            "es": "Antes de cada guardado se hace una copia de todos los menús (últimas 30), que se puede cargar en el editor.",
+            "pl": "Przed każdym zapisem wszystkie menu są automatycznie archiwizowane (ostatnie 30) i można je wczytać w edytorze.",
+            "uk": "Перед кожним збереженням усі меню автоматично резервуються (останні 30) і їх можна завантажити в редакторі.",
+            "zh-cn": "每次保存前会自动备份所有菜单（最近 30 份），可在编辑器中加载。"
+          },
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
         }
+      }
+    },
+    "_texte": {
+      "type": "panel",
+      "label": {
+        "en": "Texts",
+        "de": "Texte",
+        "ru": "Тексты",
+        "pt": "Textos",
+        "nl": "Teksten",
+        "fr": "Textes",
+        "it": "Testi",
+        "es": "Textos",
+        "pl": "Teksty",
+        "uk": "Тексти",
+        "zh-cn": "文本"
+      },
+      "items": {
+        "textNoEntryActive": {
+          "type": "checkbox",
+          "label": {
+            "en": "Send this answer",
+            "de": "Diese Antwort senden",
+            "ru": "Отправлять этот ответ",
+            "pt": "Enviar esta resposta",
+            "nl": "Dit antwoord sturen",
+            "fr": "Envoyer cette réponse",
+            "it": "Invia questa risposta",
+            "es": "Enviar esta respuesta",
+            "pl": "Wysyłaj tę odpowiedź",
+            "uk": "Надсилати цю відповідь",
+            "zh-cn": "发送此回复"
+          },
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "textNoEntry": {
+          "type": "text",
+          "label": {
+            "en": "Answer when a button is unknown",
+            "de": "Antwort, wenn ein Button unbekannt ist",
+            "ru": "Ответ, если кнопка неизвестна",
+            "pt": "Resposta quando um botão é desconhecido",
+            "nl": "Antwoord als een knop onbekend is",
+            "fr": "Réponse si un bouton est inconnu",
+            "it": "Risposta se un pulsante è sconosciuto",
+            "es": "Respuesta si un botón es desconocido",
+            "pl": "Odpowiedź, gdy przycisk jest nieznany",
+            "uk": "Відповідь, якщо кнопка невідома",
+            "zh-cn": "按钮未知时的回复"
+          },
+          "placeholder": {
+            "en": "Entry not found",
+            "de": "Eintrag nicht gefunden",
+            "ru": "Запись не найдена",
+            "pt": "Entrada não encontrada",
+            "nl": "Item niet gevonden",
+            "fr": "Entrée introuvable",
+            "it": "Voce non trovata",
+            "es": "Entrada no encontrada",
+            "pl": "Nie znaleziono wpisu",
+            "uk": "Запис не знайдено",
+            "zh-cn": "未找到条目"
+          },
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "sendMenuAfterRestart": {
+          "type": "checkbox",
+          "label": {
+            "en": "Open the menu for all users after restart",
+            "de": "Menü nach dem Neustart bei allen Benutzern öffnen",
+            "ru": "Открывать меню у всех пользователей после перезапуска",
+            "pt": "Abrir o menu para todos após reiniciar",
+            "nl": "Menu na herstart bij alle gebruikers openen",
+            "fr": "Ouvrir le menu pour tous après redémarrage",
+            "it": "Apri il menu per tutti dopo il riavvio",
+            "es": "Abrir el menú para todos tras reiniciar",
+            "pl": "Otwórz menu u wszystkich po restarcie",
+            "uk": "Відкривати меню всім після перезапуску",
+            "zh-cn": "重启后为所有用户打开菜单"
+          },
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        }
+      }
+    },
+    "_bilder": {
+      "type": "panel",
+      "label": {
+        "en": "Pictures",
+        "de": "Bilder",
+        "ru": "Изображения",
+        "pt": "Imagens",
+        "nl": "Afbeeldingen",
+        "fr": "Images",
+        "it": "Immagini",
+        "es": "Imágenes",
+        "pl": "Obrazy",
+        "uk": "Зображення",
+        "zh-cn": "图片"
+      },
+      "items": {
+        "grafanaToken": {
+          "type": "password",
+          "label": {
+            "en": "Grafana token (optional)",
+            "de": "Grafana-Token (optional)",
+            "ru": "Токен Grafana (необязательно)",
+            "pt": "Token Grafana (opcional)",
+            "nl": "Grafana-token (optioneel)",
+            "fr": "Jeton Grafana (facultatif)",
+            "it": "Token Grafana (facoltativo)",
+            "es": "Token de Grafana (opcional)",
+            "pl": "Token Grafana (opcjonalnie)",
+            "uk": "Токен Grafana (необов’язково)",
+            "zh-cn": "Grafana 令牌（可选）"
+          },
+          "repeat": false,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "picturesDir": {
+          "type": "text",
+          "label": {
+            "en": "Folder for pictures (empty = data folder of the instance)",
+            "de": "Ordner für Bilder (leer = Datenordner der Instanz)",
+            "ru": "Папка для изображений (пусто = папка данных экземпляра)",
+            "pt": "Pasta para imagens (vazio = pasta de dados da instância)",
+            "nl": "Map voor afbeeldingen (leeg = gegevensmap van de instantie)",
+            "fr": "Dossier des images (vide = dossier de données de l’instance)",
+            "it": "Cartella immagini (vuoto = cartella dati dell’istanza)",
+            "es": "Carpeta de imágenes (vacío = carpeta de datos de la instancia)",
+            "pl": "Folder na obrazy (puste = folder danych instancji)",
+            "uk": "Тека для зображень (порожньо = тека даних екземпляра)",
+            "zh-cn": "图片文件夹（留空 = 实例数据文件夹）"
+          },
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 8,
+          "lg": 6,
+          "xl": 6
+        }
+      }
     }
+  }
 }

@@ -56,7 +56,7 @@ Vor jedem Speichern wird der alte Stand gesichert, die letzten 30 Stände kannst
 
 ## 🧩 Systemanforderungen
 
-- ioBroker mit dem kostenlosen Adapter [GLX Chat](https://github.com/Dreamdancer100/GLX-Chat-ioBroker) ab Version 0.2.1
+- ioBroker mit dem kostenlosen Adapter [GLX Chat](https://github.com/Dreamdancer100/ioBroker.glx-chat) ab Version 0.2.1
 
 ---
 
@@ -78,8 +78,8 @@ Support: **info@glx-tools.de**
 - [GLX Chat Cloud-Modul](https://github.com/Dreamdancer100/GLX-Cloud-Server/blob/main/Module/Chat/README.de.md) – der Messenger in deiner GLX Cloud
 - [GLX Chat Windows](https://github.com/Dreamdancer100/GLX-Chat-Windows) – eigenes Programm für Windows
 - [GLX Chat Android](https://github.com/Dreamdancer100/GLX-Chat-Android) – die App fürs Handy
-- [GLX Chat ioBroker-Adapter](https://github.com/Dreamdancer100/GLX-Chat-ioBroker) – Smart Home und eingebauter Chat-Server
-- [GLX Chat Menü](https://github.com/Dreamdancer100/GLX-Chat-Menue-ioBroker) – Button-Menüs mit Editor für ioBroker
+- [GLX Chat ioBroker-Adapter](https://github.com/Dreamdancer100/ioBroker.glx-chat) – Smart Home und eingebauter Chat-Server
+- [GLX Chat Menü](https://github.com/Dreamdancer100/ioBroker.glx-chat-menue) – Button-Menüs mit Editor für ioBroker
 - [GLX Chat Relay](https://github.com/Dreamdancer100/GLX-Chat-Relay) – Knoten für Node-RED
 
 🔎 [Alle GLX Programme auf GitHub](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-tools&type=repositories)
@@ -88,7 +88,7 @@ Support: **info@glx-tools.de**
 
 ## 📄 Lizenz
 
-Copyright © 2026 Dreamworld GLX Tools (https://glx-tools.de)
+Copyright (c) 2026 Dreamworld GLX Tools <info@glx-tools.de>
 Kostenlos und quelloffen unter der MIT-Lizenz. Das fertige Paket findest du bei den Releases.
 
 ---

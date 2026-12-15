@@ -56,7 +56,7 @@ Before each save the old version is backed up, you can restore the last 30. Sett
 
 ## 🧩 System requirements
 
-- ioBroker with the free adapter [GLX Chat](https://github.com/Dreamdancer100/GLX-Chat-ioBroker) 0.2.1 or newer
+- ioBroker with the free adapter [GLX Chat](https://github.com/Dreamdancer100/ioBroker.glx-chat) 0.2.1 or newer
 
 ---
 
@@ -78,8 +78,8 @@ Support: **info@glx-tools.de**
 - [GLX Chat cloud module](https://github.com/Dreamdancer100/GLX-Cloud-Server/blob/main/Module/Chat/README.md) – the messenger in your GLX Cloud
 - [GLX Chat Windows](https://github.com/Dreamdancer100/GLX-Chat-Windows) – own program for Windows
 - [GLX Chat Android](https://github.com/Dreamdancer100/GLX-Chat-Android) – the phone app
-- [GLX Chat ioBroker adapter](https://github.com/Dreamdancer100/GLX-Chat-ioBroker) – smart home and built-in chat server
-- [GLX Chat Menu](https://github.com/Dreamdancer100/GLX-Chat-Menue-ioBroker) – button menus with editor for ioBroker
+- [GLX Chat ioBroker adapter](https://github.com/Dreamdancer100/ioBroker.glx-chat) – smart home and built-in chat server
+- [GLX Chat Menu](https://github.com/Dreamdancer100/ioBroker.glx-chat-menue) – button menus with editor for ioBroker
 - [GLX Chat Relay](https://github.com/Dreamdancer100/GLX-Chat-Relay) – nodes for Node-RED
 
 🔎 [All GLX programs on GitHub](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-tools&type=repositories)
@@ -91,33 +91,34 @@ Support: **info@glx-tools.de**
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 0.3.1
+### 0.3.2 (2026-12-15)
+- Maintenance release for the ioBroker repository: requires Node.js 22, js-controller 6.0.11 and admin 7.6.20 or newer. Timers are managed by the adapter, settings page available in all languages.
+
+### 0.3.1 (2026-12-14)
 - Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).
 
-### 0.3.0
-- Pages can show a picture: "Bot's profile picture" (e.g. for "About me", needs chat module 0.3.4). Editor preview shows HTML and Markdown like the chat.
-
-### 0.2.9
-- Each new menu instance automatically uses the matching GLX Chat instance (.1 → glx-chat.1) and its own editor port (.1 = 8097, .2 = 8098 …). Help texts for port and chat instance.
-
-### 0.2.8
-- Every instance gets its own menu editor (next free port if the port is in use). Buttons without an action send their text to the bot like Telegram (glx-chat.X.communicate.request), no more 'does nothing' error. Needs chat module 0.2.1.
-
-### 0.2.7
-- Link button in Admin › Instances opens the menu editor reliably, also with your own web address (new field "Web address of the editor", e.g. for a reverse proxy). Includes 0.2.6.
-
-### 0.2.6
-- Empty reply (telegram-menu returnText " ") stays silent, no more "true" in the chat. The output comes from your flow.
-
-### 0.2.5
-- Unknown users (e.g. Telegram names) are removed on save, the menu still arrives. State picker remembers the last folder. Value with true/false buttons.
-
-### 0.2.4
-- Pick states from the ioBroker folder tree (expand/collapse, names, values) plus search. Themed dropdowns that open upwards when there is no room below. Target page lists all pages indented like the page tree.
-
 ## License
-Copyright © 2026 Dreamworld GLX Tools (https://glx-tools.de)
-Free and open source under the MIT License. The ready-made package is available with the releases.
+MIT License
+
+Copyright (c) 2026 Dreamworld GLX Tools <info@glx-tools.de>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ---
 

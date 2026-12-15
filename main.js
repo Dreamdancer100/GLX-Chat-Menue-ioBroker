@@ -1,4 +1,5 @@
 'use strict';
+const timer = require('./lib/timer');
 /*
  * ioBroker-Adapter GLX Chat Menü 0.2.0
  * Button-Menüs für GLX Chat (Chat-Modul der GLX Cloud), Umfang wie telegram-menu, aber mit eigenem Editor:
@@ -22,6 +23,7 @@ const MAX_SICHERUNGEN = 30;
 class GlxChatMenue extends utils.Adapter {
     constructor(options = {}) {
         super({ ...options, name: 'glx-chat-menue' });
+        timer.bind(this);
         this.chat = 'glx-chat.0';
         this.daten = M.leer();
         this.uploadWarnungen = [];
@@ -52,7 +54,11 @@ class GlxChatMenue extends utils.Adapter {
         const neu = { eingerichtet: true };
         if (nr > 0) {
             const chat = `glx-chat.${nr}`;
-            if ((!this.config.chatInstance || this.config.chatInstance === 'glx-chat.0') && (await this.getForeignObjectAsync(`system.adapter.${chat}`).catch(() => null))) neu.chatInstance = chat;
+            if (
+                (!this.config.chatInstance || this.config.chatInstance === 'glx-chat.0') &&
+                (await this.getForeignObjectAsync(`system.adapter.${chat}`).catch(() => null))
+            )
+                neu.chatInstance = chat;
             if (!this.config.port || Number(this.config.port) === 8095) {
                 let p = 8095 + nr;
                 if (p >= 8096) p++;
@@ -61,7 +67,9 @@ class GlxChatMenue extends utils.Adapter {
         }
         await this.extendForeignObjectAsync(`system.adapter.${this.namespace}`, { native: neu });
         if (neu.chatInstance || neu.port) {
-            this.log.info(`Automatisch eingerichtet / set up automatically: ${neu.chatInstance || this.config.chatInstance}, Port ${neu.port || this.config.port}`);
+            this.log.info(
+                `Automatisch eingerichtet / set up automatically: ${neu.chatInstance || this.config.chatInstance}, Port ${neu.port || this.config.port}`,
+            );
             return true;
         }
         return false;
@@ -77,7 +85,11 @@ class GlxChatMenue extends utils.Adapter {
         const sys = await this.getForeignObjectAsync('system.config');
         this.lang = sys?.common?.language || 'en';
         this.bilderOrdner = this.config.picturesDir || path.join(utils.getAbsoluteInstanceDataDir(this), 'bilder');
-        await this.setObjectNotExistsAsync(this.namespace, { type: 'meta', common: { name: 'GLX Chat Menü', type: 'meta.user' }, native: {} }).catch(() => {});
+        await this.setObjectNotExistsAsync(this.namespace, {
+            type: 'meta',
+            common: { name: 'GLX Chat Menü', type: 'meta.user' },
+            native: {},
+        }).catch(() => {});
         await this.laden();
 
         this.subscribeForeignStates(`${this.chat}.communicate.menuAction`);
@@ -87,7 +99,12 @@ class GlxChatMenue extends utils.Adapter {
         const verb = await this.getForeignStateAsync(`${this.chat}.info.connection`);
         await this.setStateAsync('info.connection', !!(verb && verb.val), true);
         if (verb && verb.val) await this.hochladen(this.config.sendMenuAfterRestart);
-        else this.log.info(this.de ? `Warte auf Verbindung von ${this.chat} zur GLX Cloud …` : `Waiting for ${this.chat} to connect to GLX Cloud …`);
+        else
+            this.log.info(
+                this.de
+                    ? `Warte auf Verbindung von ${this.chat} zur GLX Cloud …`
+                    : `Waiting for ${this.chat} to connect to GLX Cloud …`,
+            );
 
         if (Number(this.config.port) !== 0) {
             // Jede Instanz hat ihren eigenen Editor. Ist der Port schon belegt (z. B. von Instanz .0), nimmt sie den nächsten freien.
@@ -95,16 +112,34 @@ class GlxChatMenue extends utils.Adapter {
             try {
                 for (let i = 0; ; i++) {
                     if (i > 0 && wunsch + i === 8096) continue; // 8096 bleibt frei für den Chat-Server von GLX Chat
-                    this.editor = new EditorServer(this, { port: wunsch + i, bind: this.config.bind || '0.0.0.0', passwort: this.config.editorPassword || '' });
-                    try { await this.editor.starten(); break; } catch (e) {
+                    this.editor = new EditorServer(this, {
+                        port: wunsch + i,
+                        bind: this.config.bind || '0.0.0.0',
+                        passwort: this.config.editorPassword || '',
+                    });
+                    try {
+                        await this.editor.starten();
+                        break;
+                    } catch (e) {
                         if (e.code !== 'EADDRINUSE' || i >= 20) throw e;
-                        if (i === 0) this.log.warn(this.de ? `Port ${wunsch} ist belegt (z. B. von einer anderen Instanz). Suche den nächsten freien Port …` : `Port ${wunsch} is in use (e.g. by another instance). Looking for the next free port …`);
+                        if (i === 0)
+                            this.log.warn(
+                                this.de
+                                    ? `Port ${wunsch} ist belegt (z. B. von einer anderen Instanz). Suche den nächsten freien Port …`
+                                    : `Port ${wunsch} is in use (e.g. by another instance). Looking for the next free port …`,
+                            );
                     }
                 }
                 if (this.editor.port !== wunsch) {
-                    this.log.info(this.de ? `Menü-Editor läuft auf Port ${this.editor.port}. Der Port wird in den Einstellungen gespeichert.` : `Menu editor runs on port ${this.editor.port}. The port is saved in the settings.`);
+                    this.log.info(
+                        this.de
+                            ? `Menü-Editor läuft auf Port ${this.editor.port}. Der Port wird in den Einstellungen gespeichert.`
+                            : `Menu editor runs on port ${this.editor.port}. The port is saved in the settings.`,
+                    );
                     this.config.port = this.editor.port;
-                    await this.extendForeignObjectAsync(`system.adapter.${this.namespace}`, { native: { port: this.editor.port } });
+                    await this.extendForeignObjectAsync(`system.adapter.${this.namespace}`, {
+                        native: { port: this.editor.port },
+                    });
                     return; // Instanz startet wegen der Änderung neu
                 }
                 this.log.info(`${this.de ? 'Menü-Editor' : 'Menu editor'}: ${this.editorUrl()}`);
@@ -118,7 +153,7 @@ class GlxChatMenue extends utils.Adapter {
     /** Instanzlink im Admin: eigene Webadresse (z. B. https://menue.example.de) oder automatisch http://<LAN-IP>:<Port>/ */
     async linkPflegen() {
         let soll = String(this.config.editorAdresse || '').trim() || this.editorUrl();
-        if (!/^https?:\/\//i.test(soll)) soll = 'https://' + soll;
+        if (!/^https?:\/\//i.test(soll)) soll = `https://${soll}`;
         if (!soll.endsWith('/')) soll += '/';
         if (soll === this.config.editorLink) return;
         this.log.info(this.de ? `Instanzlink zum Menü-Editor: ${soll}` : `Instance link to the menu editor: ${soll}`);
@@ -135,8 +170,8 @@ class GlxChatMenue extends utils.Adapter {
     }
 
     onUnload(callback) {
-        for (const t of this.timer) clearTimeout(t);
-        for (const w of this.warteAck) clearTimeout(w.timer);
+        for (const t of this.timer) timer.clear(t);
+        for (const w of this.warteAck) timer.clear(w.timer);
         if (this.editor) this.editor.stoppen();
         callback();
     }
@@ -181,8 +216,15 @@ class GlxChatMenue extends utils.Adapter {
         this.aufbauen();
         const verb = await this.getForeignStateAsync(`${this.chat}.info.connection`);
         const r = this.pruefen();
-        if (verb && verb.val) { r.fehler.unshift(...(await this.hochladen(false))); r.warnungen.unshift(...this.uploadWarnungen); }
-        else r.fehler.unshift(this.de ? `GLX Chat (${this.chat}) ist nicht verbunden: Menü nur gespeichert, nicht im Chat` : `GLX Chat (${this.chat}) is not connected: menu saved, not sent to chat`);
+        if (verb && verb.val) {
+            r.fehler.unshift(...(await this.hochladen(false)));
+            r.warnungen.unshift(...this.uploadWarnungen);
+        } else
+            r.fehler.unshift(
+                this.de
+                    ? `GLX Chat (${this.chat}) ist nicht verbunden: Menü nur gespeichert, nicht im Chat`
+                    : `GLX Chat (${this.chat}) is not connected: menu saved, not sent to chat`,
+            );
         return r;
     }
 
@@ -200,7 +242,8 @@ class GlxChatMenue extends utils.Adapter {
 
     async aufraeumen() {
         const l = await this.sicherungen();
-        for (const f of l.slice(MAX_SICHERUNGEN)) await this.delFileAsync(this.namespace, `${SICHER}/${f.name}`).catch(() => {});
+        for (const f of l.slice(MAX_SICHERUNGEN))
+            await this.delFileAsync(this.namespace, `${SICHER}/${f.name}`).catch(() => {});
     }
 
     async sicherungLaden(name) {
@@ -217,7 +260,14 @@ class GlxChatMenue extends utils.Adapter {
         const quellen = new Map();
         for (const menu of this.daten.menus) {
             const b = M.bauen(menu);
-            this.gebaut.push({ menu, server: b.menu, werte: b.werte, buttons: b.buttons, fehler: b.fehler, schluessel: b.schluessel });
+            this.gebaut.push({
+                menu,
+                server: b.menu,
+                werte: b.werte,
+                buttons: b.buttons,
+                fehler: b.fehler,
+                schluessel: b.schluessel,
+            });
             if (!menu.active) continue;
             for (const [k, v] of b.buttons) this.buttons.set(k, { ...v, menu, schluessel: b.schluessel });
             for (const [k, opt] of b.werte) {
@@ -259,7 +309,8 @@ class GlxChatMenue extends utils.Adapter {
         this.benutzerBereinigt = false;
         // Erstes Hochladen nach dem Start und kein Menü für alle: alte Menüs (z. B. Beispiel-Menü) zuerst bei allen entfernen
         const aktiv = this.gebaut.filter(g => g.menu.active);
-        if (this.hochgeladen.size === 0 && aktiv.length && !aktiv.some(g => !g.menu.users.length)) await this.chatSendTo('deleteChatMenu', {}).catch(() => {});
+        if (this.hochgeladen.size === 0 && aktiv.length && !aktiv.some(g => !g.menu.users.length))
+            await this.chatSendTo('deleteChatMenu', {}).catch(() => {});
         for (const g of this.gebaut) {
             if (!g.menu.active) continue;
             try {
@@ -272,15 +323,22 @@ class GlxChatMenue extends utils.Adapter {
                         // Benutzer, die es in GLX Chat nicht gibt (z. B. Telegram-Namen aus einem alten Import): weglassen und nochmal
                         const m = /user not found:?\s*(.*)$/i.exec(e.message || '');
                         if (!m || !g.menu.users.length || versuch > 1) throw e;
-                        const weg = m[1] ? m[1].split(/,\s*/).map(x => x.trim().toLowerCase()).filter(Boolean) : [];
+                        const weg = m[1]
+                            ? m[1]
+                                  .split(/,\s*/)
+                                  .map(x => x.trim().toLowerCase())
+                                  .filter(Boolean)
+                            : [];
                         const vorher = g.menu.users;
                         let rest = vorher.filter(u => !weg.includes(String(u).toLowerCase()));
                         if (rest.length === vorher.length || versuch === 1) rest = [];
                         g.menu.users = rest;
                         this.benutzerBereinigt = true;
-                        this.uploadWarnungen.push(this.de
-                            ? `Menü "${g.menu.name}": ${vorher.filter(u => !rest.includes(u)).join(', ')} gibt es in GLX Chat nicht und wurde entfernt.${rest.length ? '' : ' Das Menü gilt jetzt für alle Benutzer des Bots.'}`
-                            : `Menu "${g.menu.name}": ${vorher.filter(u => !rest.includes(u)).join(', ')} does not exist in GLX Chat and was removed.${rest.length ? '' : ' The menu now applies to all bot users.'}`);
+                        this.uploadWarnungen.push(
+                            this.de
+                                ? `Menü "${g.menu.name}": ${vorher.filter(u => !rest.includes(u)).join(', ')} gibt es in GLX Chat nicht und wurde entfernt.${rest.length ? '' : ' Das Menü gilt jetzt für alle Benutzer des Bots.'}`
+                                : `Menu "${g.menu.name}": ${vorher.filter(u => !rest.includes(u)).join(', ')} does not exist in GLX Chat and was removed.${rest.length ? '' : ' The menu now applies to all bot users.'}`,
+                        );
                         this.log.warn(this.uploadWarnungen[this.uploadWarnungen.length - 1]);
                         ziel = rest.length ? { users: rest } : {};
                     }
@@ -289,7 +347,9 @@ class GlxChatMenue extends utils.Adapter {
                 if (oeffnen) await this.chatSendTo('openChatMenu', ziel);
             } catch (e) {
                 this.log.error(`${this.de ? 'Menü' : 'Menu'} "${g.menu.name}": ${e.message}`);
-                fehler.push(`${g.menu.name}: ${this.de ? 'nicht im Chat angekommen' : 'not sent to chat'} (${e.message})`);
+                fehler.push(
+                    `${g.menu.name}: ${this.de ? 'nicht im Chat angekommen' : 'not sent to chat'} (${e.message})`,
+                );
             }
         }
         // Benutzer, die kein Menü mehr haben
@@ -299,7 +359,10 @@ class GlxChatMenue extends utils.Adapter {
         if (!fuerAlle && weg.length) await this.chatSendTo('deleteChatMenu', { users: weg }).catch(() => {});
         this.hochgeladen = jetzt;
         // bereinigte Benutzerlisten dauerhaft speichern, damit der Fehler nicht wiederkommt
-        if (this.benutzerBereinigt) await this.writeFileAsync(this.namespace, DATEI, JSON.stringify(this.daten, null, 1)).catch(e => this.log.warn(e.message));
+        if (this.benutzerBereinigt)
+            await this.writeFileAsync(this.namespace, DATEI, JSON.stringify(this.daten, null, 1)).catch(e =>
+                this.log.warn(e.message),
+            );
         await this.werteHochladen();
         return fehler;
     }
@@ -349,7 +412,7 @@ class GlxChatMenue extends utils.Adapter {
             const fertig = this.warteAck.filter(w => w.id === id && state.ack);
             this.warteAck = this.warteAck.filter(w => !fertig.includes(w));
             for (const w of fertig) {
-                clearTimeout(w.timer);
+                timer.clear(w.timer);
                 w.resolve(state);
             }
             if (this.wertQuellen.has(id)) await this.werteHochladen(id);
@@ -367,14 +430,24 @@ class GlxChatMenue extends utils.Adapter {
             const g = this.gebaut.find(x => x.menu.id === e.menu && x.menu.active);
             if (!g) continue;
             const ziel = g.menu.users.length ? { users: g.menu.users } : {};
-            await this.chatSendTo('openChatMenu', { ...ziel, page: g.schluessel.get(e.seite) || undefined, text: e.text ? await this.wertText(e.text.includes('&&') ? await ersetze(e.text, { wert: state.val, adapter: this, id }) : e.text) : undefined });
+            await this.chatSendTo('openChatMenu', {
+                ...ziel,
+                page: g.schluessel.get(e.seite) || undefined,
+                text: e.text
+                    ? await this.wertText(
+                          e.text.includes('&&')
+                              ? await ersetze(e.text, { wert: state.val, adapter: this, id })
+                              : e.text,
+                      )
+                    : undefined,
+            });
         }
     }
 
     warteAufAck(id, ms = 10000) {
         return new Promise(resolve => {
             const w = { id, resolve };
-            w.timer = setTimeout(() => {
+            w.timer = timer.timeout(() => {
                 this.warteAck = this.warteAck.filter(x => x !== w);
                 resolve(null);
             }, ms);
@@ -383,7 +456,7 @@ class GlxChatMenue extends utils.Adapter {
     }
 
     spaeter(f, ms) {
-        const t = setTimeout(() => {
+        const t = timer.timeout(() => {
             this.timer.delete(t);
             Promise.resolve()
                 .then(f)
@@ -403,7 +476,9 @@ class GlxChatMenue extends utils.Adapter {
 
     darf(menu, von) {
         if (!menu.users.length) return true;
-        const namen = [von?.username, von?.first_name, von?.id !== undefined ? String(von.id) : ''].filter(Boolean).map(s => String(s).toLowerCase());
+        const namen = [von?.username, von?.first_name, von?.id !== undefined ? String(von.id) : '']
+            .filter(Boolean)
+            .map(s => String(s).toLowerCase());
         return menu.users.some(u => namen.includes(u.toLowerCase()));
     }
 
@@ -411,7 +486,10 @@ class GlxChatMenue extends utils.Adapter {
     async aktion(ma) {
         const eintrag = this.buttons.get(String(ma.action_id || ''));
         if (!eintrag || !this.darf(eintrag.menu, ma.from)) {
-            const t = this.config.textNoEntryActive !== false ? this.config.textNoEntry || (this.de ? 'Eintrag nicht gefunden' : 'Entry not found') : '';
+            const t =
+                this.config.textNoEntryActive !== false
+                    ? this.config.textNoEntry || (this.de ? 'Eintrag nicht gefunden' : 'Entry not found')
+                    : '';
             return this.antworte(ma, t);
         }
         const ergebnis = await this.ausfuehren(eintrag, ma);
@@ -428,12 +506,28 @@ class GlxChatMenue extends utils.Adapter {
         const chatId = ma.chat?.id;
         if (eintrag.eingabe) {
             const z = eintrag.eingabe;
-            if (ma.from?.id !== undefined) this.warteEingabe.set(String(ma.from.id), { z, bis: Date.now() + 5 * 60000, chatId });
-            texte.push(await this.wertText(z.text || (this.de ? '✏️ Bitte Wert eingeben:' : '✏️ Please enter a value:')));
+            if (ma.from?.id !== undefined)
+                this.warteEingabe.set(String(ma.from.id), { z, bis: Date.now() + 5 * 60000, chatId });
+            texte.push(
+                await this.wertText(z.text || (this.de ? '✏️ Bitte Wert eingeben:' : '✏️ Please enter a value:')),
+            );
         }
         if (eintrag.auswahl) {
             const z = eintrag.auswahl;
-            const t = await this.schalten({ art: 'schalten', id: z.id, wert: eintrag.wert, ack: !!z.ack, warten: !!z.warten, antwort: z.antwort || '', zuruecksetzen: false }, ma, eintrag.wert, eintrag.text);
+            const t = await this.schalten(
+                {
+                    art: 'schalten',
+                    id: z.id,
+                    wert: eintrag.wert,
+                    ack: !!z.ack,
+                    warten: !!z.warten,
+                    antwort: z.antwort || '',
+                    zuruecksetzen: false,
+                },
+                ma,
+                eintrag.wert,
+                eintrag.text,
+            );
             if (t) texte.push(t);
         }
         for (const a of eintrag.button.aktionen || []) {
@@ -452,7 +546,10 @@ class GlxChatMenue extends utils.Adapter {
                         texte.push(await this.wertText(a.text));
                         break;
                     case 'bild':
-                        if (chatId !== undefined) this.bild(a, chatId).catch(e => this.log.error(`${this.de ? 'Bild' : 'Picture'}: ${e.message}`));
+                        if (chatId !== undefined)
+                            this.bild(a, chatId).catch(e =>
+                                this.log.error(`${this.de ? 'Bild' : 'Picture'}: ${e.message}`),
+                            );
                         break;
                     case 'ort':
                         if (chatId !== undefined) await this.ort(a, chatId);
@@ -486,7 +583,12 @@ class GlxChatMenue extends utils.Adapter {
     async schalten(a, ma, fest, anzeigeText) {
         if (!a.id) return '';
         const st = await this.getForeignStateAsync(a.id);
-        let wert = fest !== undefined ? fest : a.umschalten ? !(st && st.val === true) && !(st && st.val === 'true') : await this.wertAusFeld(a.wert, true);
+        let wert =
+            fest !== undefined
+                ? fest
+                : a.umschalten
+                  ? !(st && st.val === true) && !(st && st.val === 'true')
+                  : await this.wertAusFeld(a.wert, true);
         if (wert === undefined) wert = true;
         const warten = !!a.warten && !a.ack;
         const ackP = warten ? this.warteAufAck(a.id, (Number(a.wartezeit) || 10) * 1000) : null;
@@ -494,7 +596,8 @@ class GlxChatMenue extends utils.Adapter {
         if (a.zuruecksetzen) {
             const nach = Math.max(0.1, Number(a.nach) || 2) * 1000;
             let zurueck = a.zurueckWert;
-            if (zurueck === undefined || zurueck === '') zurueck = typeof wert === 'boolean' ? !wert : typeof wert === 'number' ? 0 : '';
+            if (zurueck === undefined || zurueck === '')
+                zurueck = typeof wert === 'boolean' ? !wert : typeof wert === 'number' ? 0 : '';
             else zurueck = M.wandle(String(zurueck));
             this.spaeter(() => this.setForeignStateAsync(a.id, zurueck, !!a.ack), nach);
         }
@@ -521,9 +624,23 @@ class GlxChatMenue extends utils.Adapter {
         let v = String(msg.text).trim();
         if (z.typ === 'zahl') {
             v = Number(v.replace(',', '.'));
-            if (!isFinite(v)) return this.chatSendTo('send', { chatId: msg.chat.id, text: this.de ? '❌ Das ist keine Zahl.' : '❌ That is not a number.' });
+            if (!isFinite(v))
+                return this.chatSendTo('send', {
+                    chatId: msg.chat.id,
+                    text: this.de ? '❌ Das ist keine Zahl.' : '❌ That is not a number.',
+                });
         } else if (z.typ === 'bool') v = /^(true|1|ja|an|ein|on|yes)$/i.test(v);
-        const t = await this.schalten({ art: 'schalten', id: z.id, ack: !!z.ack, warten: !!z.warten, antwort: z.antwort || (this.de ? '✅ Gesetzt: &&' : '✅ Set: &&') }, { from: msg.from }, v);
+        const t = await this.schalten(
+            {
+                art: 'schalten',
+                id: z.id,
+                ack: !!z.ack,
+                warten: !!z.warten,
+                antwort: z.antwort || (this.de ? '✅ Gesetzt: &&' : '✅ Set: &&'),
+            },
+            { from: msg.from },
+            v,
+        );
         if (t) await this.chatSendTo('send', { chatId: msg.chat.id, text: t });
     }
 
@@ -542,11 +659,15 @@ class GlxChatMenue extends utils.Adapter {
     async bild(a, chatId) {
         if (!a.url) return;
         const kopf = {};
-        if (this.config.grafanaToken && /grafana|render/i.test(a.url)) kopf.Authorization = `Bearer ${this.config.grafanaToken}`;
+        if (this.config.grafanaToken && /grafana|render/i.test(a.url))
+            kopf.Authorization = `Bearer ${this.config.grafanaToken}`;
         const r = await fetch(a.url, { headers: kopf });
         if (!r.ok) throw new Error(`${a.url}: HTTP ${r.status}`);
         fs.mkdirSync(this.bilderOrdner, { recursive: true });
-        const datei = path.join(this.bilderOrdner, (a.datei || `bild_${Date.now()}`).replace(/[^\w.-]+/g, '_') + (path.extname(a.datei || '') ? '' : '.png'));
+        const datei = path.join(
+            this.bilderOrdner,
+            (a.datei || `bild_${Date.now()}`).replace(/[^\w.-]+/g, '_') + (path.extname(a.datei || '') ? '' : '.png'),
+        );
         fs.writeFileSync(datei, Buffer.from(await r.arrayBuffer()));
         const ms = (Number(a.verzoegerung) || 0) * 1000;
         this.spaeter(() => this.chatSendTo('send', { chatId, photo: datei, caption: a.unterschrift || undefined }), ms);
@@ -562,11 +683,13 @@ class GlxChatMenue extends utils.Adapter {
     async http(a, chatId) {
         if (!a.url) return;
         const kopf = {};
-        if (a.benutzer) kopf.Authorization = `Basic ${Buffer.from(`${a.benutzer}:${a.passwort || ''}`).toString('base64')}`;
+        if (a.benutzer)
+            kopf.Authorization = `Basic ${Buffer.from(`${a.benutzer}:${a.passwort || ''}`).toString('base64')}`;
         const r = await fetch(a.url, { headers: kopf });
         const typ = r.headers.get('content-type') || '';
         const daten = Buffer.from(await r.arrayBuffer());
-        if (/^text\/|json/.test(typ) && daten.length < 4000) return this.chatSendTo('send', { chatId, text: daten.toString() });
+        if (/^text\/|json/.test(typ) && daten.length < 4000)
+            return this.chatSendTo('send', { chatId, text: daten.toString() });
         fs.mkdirSync(this.bilderOrdner, { recursive: true });
         const datei = path.join(this.bilderOrdner, (a.datei || `http_${Date.now()}`).replace(/[^\w.-]+/g, '_'));
         fs.writeFileSync(datei, daten);
@@ -577,8 +700,16 @@ class GlxChatMenue extends utils.Adapter {
     importieren(json) {
         let d = json;
         if (typeof d === 'string') d = JSON.parse(d);
-        if (d && d.glxChatMenue && d.daten) return { daten: M.saeubern(d.daten), bericht: [`GLX Chat Menü: ${d.daten.menus?.length || 0} ${this.de ? 'Menüs' : 'menus'}`] };
-        if (d && Array.isArray(d.menus)) return { daten: M.saeubern(d), bericht: [`GLX Chat Menü: ${d.menus.length} ${this.de ? 'Menüs' : 'menus'}`] };
+        if (d && d.glxChatMenue && d.daten)
+            return {
+                daten: M.saeubern(d.daten),
+                bericht: [`GLX Chat Menü: ${d.daten.menus?.length || 0} ${this.de ? 'Menüs' : 'menus'}`],
+            };
+        if (d && Array.isArray(d.menus))
+            return {
+                daten: M.saeubern(d),
+                bericht: [`GLX Chat Menü: ${d.menus.length} ${this.de ? 'Menüs' : 'menus'}`],
+            };
         const r = telegramMenueImport(d);
         return r;
     }
@@ -604,7 +735,17 @@ class GlxChatMenue extends utils.Adapter {
                     return antwort(this.exportieren());
                 case 'import': {
                     const r = this.importieren(p.json ?? p);
-                    if (p.speichern !== false) await this.speichern(p.anhaengen ? { ...this.daten, menus: [...this.daten.menus, ...r.daten.menus], events: [...this.daten.events, ...r.daten.events] } : r.daten, 'import');
+                    if (p.speichern !== false)
+                        await this.speichern(
+                            p.anhaengen
+                                ? {
+                                      ...this.daten,
+                                      menus: [...this.daten.menus, ...r.daten.menus],
+                                      events: [...this.daten.events, ...r.daten.events],
+                                  }
+                                : r.daten,
+                            'import',
+                        );
                     return antwort({ result: r.bericht.join('\n') });
                 }
                 case 'check':
@@ -618,7 +759,9 @@ class GlxChatMenue extends utils.Adapter {
                 }
                 case 'getUsers': {
                     const r = await this.sendToAsync(this.chat, 'getUsers', {}, { timeout: 5000 });
-                    return antwort(Array.isArray(r) ? r.map(u => ({ value: u.userName || u.firstName, label: u.label })) : []);
+                    return antwort(
+                        Array.isArray(r) ? r.map(u => ({ value: u.userName || u.firstName, label: u.label })) : [],
+                    );
                 }
                 default:
                     return antwort({ error: `Unbekannter Befehl ${msg.command}` });
