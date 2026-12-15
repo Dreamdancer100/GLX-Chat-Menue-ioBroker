@@ -125,8 +125,8 @@
 	}
 	let pruefTimer = null;
 	function pruefenSpaeter() {
-		clearTimeout(pruefTimer);
-		pruefTimer = setTimeout(async () => {
+		window.clearTimeout(pruefTimer);
+		pruefTimer = window.setTimeout(async () => {
 			try {
 				S.info.pruefung = await api('POST', '/api/pruefen', { daten: S.daten });
 				const el = document.getElementById('probleme');
@@ -148,8 +148,8 @@
 	let werteTimer = null;
 	function werteHolen(roh) {
 		werteWarte.add(roh);
-		clearTimeout(werteTimer);
-		werteTimer = setTimeout(async () => {
+		window.clearTimeout(werteTimer);
+		werteTimer = window.setTimeout(async () => {
 			const texte = [...werteWarte];
 			werteWarte = new Set();
 			try {
@@ -632,7 +632,7 @@
 				p.rows[Number(el.dataset.zeile)].push(b);
 				S.auswahl.button = b.id;
 			});
-			setTimeout(() => document.querySelector('[data-f="b.text"]')?.focus(), 30);
+			window.setTimeout(() => document.querySelector('[data-f="b.text"]')?.focus(), 30);
 		},
 		neueZeile() {
 			const { p } = akt();
@@ -641,7 +641,7 @@
 				p.rows.push([b]);
 				S.auswahl.button = b.id;
 			});
-			setTimeout(() => document.querySelector('[data-f="b.text"]')?.focus(), 30);
+			window.setTimeout(() => document.querySelector('[data-f="b.text"]')?.focus(), 30);
 		},
 		zielArt(el) {
 			const { b } = akt();
@@ -943,7 +943,7 @@
 		d.className = `toast ${fehler ? 'fehler' : ''}`;
 		d.textContent = text;
 		F.appendChild(d);
-		setTimeout(() => d.remove(), fehler ? 5000 : 2600);
+		window.setTimeout(() => d.remove(), fehler ? 5000 : 2600);
 	}
 	function menuePop(anker, eintraege, punkt) {
 		document.querySelectorAll('.menuepop').forEach(x => x.remove());
@@ -967,7 +967,7 @@
 			d.remove();
 			eintraege[Number(me.dataset.i)][2]();
 		});
-		setTimeout(() => document.addEventListener('mousedown', function weg(e) {
+		window.setTimeout(() => document.addEventListener('mousedown', function weg(e) {
 			if (!d.contains(e.target)) {
 				d.remove();
 				document.removeEventListener('mousedown', weg);
@@ -996,7 +996,7 @@
 		const taste = e => { if (e.key === 'Escape') weg2(); };
 		const weg = e => { if (!d.contains(e.target)) weg2(); };
 		addEventListener('blur', weg2); addEventListener('resize', weg2); F.addEventListener('scroll', zuBeiScroll, true); document.addEventListener('keydown', taste);
-		setTimeout(() => document.addEventListener('mousedown', weg), 0);
+		window.setTimeout(() => document.addEventListener('mousedown', weg), 0);
 		d.addEventListener('click', e => {
 			const me = e.target.closest('.me');
 			if (!me) return;
@@ -1122,8 +1122,8 @@
 			}
 		};
 		p.querySelector('#dpQ').addEventListener('input', () => {
-			clearTimeout(timer);
-			timer = setTimeout(suche, 250);
+			window.clearTimeout(timer);
+			timer = window.setTimeout(suche, 250);
 		});
 		p.querySelector('#dpQ').focus();
 		suche();
@@ -1210,7 +1210,7 @@
 		a.href = URL.createObjectURL(b);
 		a.download = (r.headers.get('content-disposition') || '').match(/filename="([^"]+)"/)?.[1] || 'glx-chat-menue.json';
 		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+		window.setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 	}
 	async function sicherungenDialog() {
 		const l = await api('GET', '/api/sicherungen');
@@ -1411,7 +1411,7 @@
 	F.addEventListener('change', e => {
 		const el = e.target;
 		if (el.dataset.f && (el.tagName === 'SELECT' || el.type === 'checkbox')) feldGeaendert(el);
-		if (el.dataset.f && el.dataset.f.endsWith('.id') && el.tagName === 'INPUT') setTimeout(() => {
+		if (el.dataset.f && el.dataset.f.endsWith('.id') && el.tagName === 'INPUT') window.setTimeout(() => {
 			// neu zeichnen, aber Fokus und Cursor im nächsten Feld behalten
 			const f = document.activeElement?.dataset?.f;
 			const pos = f ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
@@ -1430,11 +1430,11 @@
 			if (!v) return;
 			const { m } = akt();
 			aendern(() => m[el.dataset.chipein].push(v));
-			setTimeout(() => document.querySelector(`[data-chipein="${el.dataset.chipein}"]`)?.focus(), 20);
+			window.setTimeout(() => document.querySelector(`[data-chipein="${el.dataset.chipein}"]`)?.focus(), 20);
 		} else if (el.dataset.chipein && e.key === 'Backspace' && !el.value) {
 			const { m } = akt();
 			if (m[el.dataset.chipein].length) aendern(() => m[el.dataset.chipein].pop());
-			setTimeout(() => document.querySelector(`[data-chipein="${el.dataset.chipein}"]`)?.focus(), 20);
+			window.setTimeout(() => document.querySelector(`[data-chipein="${el.dataset.chipein}"]`)?.focus(), 20);
 		} else if (el.id === 'vEingabe' && e.key === 'Enter') {
 			const v = S.vorschau;
 			const m = menuVon(v.menu);
@@ -1500,7 +1500,7 @@
 		}
 	});
 	// Werte in der Vorschau alle 10 s auffrischen
-	setInterval(() => {
+	window.setInterval(() => {
 		if (document.hidden) return;
 		S.werte = {};
 		vorschauZeichnen();

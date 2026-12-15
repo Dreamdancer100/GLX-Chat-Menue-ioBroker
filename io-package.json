@@ -1,102 +1,33 @@
 {
   "common": {
     "name": "glx-chat-menue",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "news": {
+      "0.3.2": {
+        "en": "Maintenance release for the ioBroker repository: requires Node.js 22, js-controller 6.0.11 and admin 7.6.20 or newer. Timers are managed by the adapter, settings page available in all languages.",
+        "de": "Wartungsversion für das ioBroker-Repository: benötigt Node.js 22, js-controller 6.0.11 und Admin 7.6.20 oder neuer. Timer werden vom Adapter verwaltet, Einstellungsseite in allen Sprachen.",
+        "ru": "Сервисный выпуск для репозитория ioBroker: требуется Node.js 22, js-controller 6.0.11 и admin 7.6.20 или новее. Таймеры управляются адаптером, страница настроек доступна на всех языках.",
+        "pt": "Versão de manutenção para o repositório ioBroker: requer Node.js 22, js-controller 6.0.11 e admin 7.6.20 ou mais recente. Os temporizadores são geridos pelo adaptador, página de configurações em todos os idiomas.",
+        "nl": "Onderhoudsversie voor de ioBroker-repository: vereist Node.js 22, js-controller 6.0.11 en admin 7.6.20 of nieuwer. Timers worden door de adapter beheerd, instellingenpagina in alle talen.",
+        "fr": "Version de maintenance pour le dépôt ioBroker : nécessite Node.js 22, js-controller 6.0.11 et admin 7.6.20 ou plus récent. Les minuteries sont gérées par l'adaptateur, page de paramètres dans toutes les langues.",
+        "it": "Versione di manutenzione per il repository ioBroker: richiede Node.js 22, js-controller 6.0.11 e admin 7.6.20 o successivi. I timer sono gestiti dall'adattatore, pagina delle impostazioni in tutte le lingue.",
+        "es": "Versión de mantenimiento para el repositorio de ioBroker: requiere Node.js 22, js-controller 6.0.11 y admin 7.6.20 o posterior. Los temporizadores los gestiona el adaptador, página de ajustes en todos los idiomas.",
+        "pl": "Wydanie serwisowe dla repozytorium ioBroker: wymaga Node.js 22, js-controller 6.0.11 i admin 7.6.20 lub nowszych. Timery są zarządzane przez adapter, strona ustawień we wszystkich językach.",
+        "uk": "Сервісний випуск для репозиторію ioBroker: потрібні Node.js 22, js-controller 6.0.11 та admin 7.6.20 або новіші. Таймери керуються адаптером, сторінка налаштувань доступна всіма мовами.",
+        "zh-cn": "ioBroker 存储库维护版本：需要 Node.js 22、js-controller 6.0.11 和 admin 7.6.20 或更高版本。计时器由适配器管理，设置页面支持所有语言。"
+      },
       "0.3.1": {
         "en": "Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).",
         "de": "Editor-Vorschau zeigt Bild und Format sofort nach der Auswahl. README: wo man GLX Chat nutzt (Browser, Cloud, Windows, macOS, Android, iPhone).",
-        "ru": "Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).",
-        "pt": "Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).",
-        "nl": "Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).",
-        "fr": "Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).",
-        "it": "Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).",
-        "es": "Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).",
-        "pl": "Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).",
-        "uk": "Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).",
-        "zh-cn": "Editor preview shows picture and format right after choosing them. README: where to use GLX Chat (browser, cloud, Windows, macOS, Android, iPhone)."
-      },
-      "0.3.0": {
-        "en": "Pages can show a picture: \"Bot's profile picture\" (e.g. for \"About me\", needs chat module 0.3.4). Editor preview shows HTML and Markdown like the chat.",
-        "de": "Seiten können ein Bild zeigen: „Profilbild des Bots“ (z. B. bei „Über mich“, braucht Chat-Modul 0.3.4). Die Vorschau im Editor zeigt HTML und Markdown wie der Chat (fett statt <b>).",
-        "ru": "Pages can show a picture: \"Bot's profile picture\" (e.g. for \"About me\", needs chat module 0.3.4). Editor preview shows HTML and Markdown like the chat.",
-        "pt": "Pages can show a picture: \"Bot's profile picture\" (e.g. for \"About me\", needs chat module 0.3.4). Editor preview shows HTML and Markdown like the chat.",
-        "nl": "Pages can show a picture: \"Bot's profile picture\" (e.g. for \"About me\", needs chat module 0.3.4). Editor preview shows HTML and Markdown like the chat.",
-        "fr": "Pages can show a picture: \"Bot's profile picture\" (e.g. for \"About me\", needs chat module 0.3.4). Editor preview shows HTML and Markdown like the chat.",
-        "it": "Pages can show a picture: \"Bot's profile picture\" (e.g. for \"About me\", needs chat module 0.3.4). Editor preview shows HTML and Markdown like the chat.",
-        "es": "Pages can show a picture: \"Bot's profile picture\" (e.g. for \"About me\", needs chat module 0.3.4). Editor preview shows HTML and Markdown like the chat.",
-        "pl": "Pages can show a picture: \"Bot's profile picture\" (e.g. for \"About me\", needs chat module 0.3.4). Editor preview shows HTML and Markdown like the chat.",
-        "uk": "Pages can show a picture: \"Bot's profile picture\" (e.g. for \"About me\", needs chat module 0.3.4). Editor preview shows HTML and Markdown like the chat.",
-        "zh-cn": "Pages can show a picture: \"Bot's profile picture\" (e.g. for \"About me\", needs chat module 0.3.4). Editor preview shows HTML and Markdown like the chat."
-      },
-      "0.2.9": {
-        "en": "Each new menu instance automatically uses the matching GLX Chat instance (.1 → glx-chat.1) and its own editor port (.1 = 8097, .2 = 8098 …). Help texts for port and chat instance.",
-        "de": "Jede neue Menü-Instanz nutzt automatisch die passende GLX-Chat-Instanz (.1 → glx-chat.1) und einen eigenen Editor-Port (.1 = 8097, .2 = 8098 …). Hilfetexte für Port und Chat-Instanz."
-      },
-      "0.2.8": {
-        "en": "Every instance gets its own menu editor (next free port if the port is in use). Buttons without an action send their text to the bot like Telegram (glx-chat.X.communicate.request), no more 'does nothing' error. Needs chat module 0.2.1.",
-        "de": "Jede Instanz bekommt ihren eigenen Menü-Editor (nächster freier Port, wenn belegt). Buttons ohne Aktion schicken ihren Text wie bei Telegram an den Bot (glx-chat.X.communicate.request), kein Fehler „macht nichts“ mehr. Braucht Chat-Modul 0.2.1.",
-        "ru": "Every instance gets its own menu editor (next free port if the port is in use). Buttons without an action send their text to the bot like Telegram (glx-chat.X.communicate.request), no more 'does nothing' error. Needs chat module 0.2.1.",
-        "pt": "Every instance gets its own menu editor (next free port if the port is in use). Buttons without an action send their text to the bot like Telegram (glx-chat.X.communicate.request), no more 'does nothing' error. Needs chat module 0.2.1.",
-        "nl": "Every instance gets its own menu editor (next free port if the port is in use). Buttons without an action send their text to the bot like Telegram (glx-chat.X.communicate.request), no more 'does nothing' error. Needs chat module 0.2.1.",
-        "fr": "Every instance gets its own menu editor (next free port if the port is in use). Buttons without an action send their text to the bot like Telegram (glx-chat.X.communicate.request), no more 'does nothing' error. Needs chat module 0.2.1.",
-        "it": "Every instance gets its own menu editor (next free port if the port is in use). Buttons without an action send their text to the bot like Telegram (glx-chat.X.communicate.request), no more 'does nothing' error. Needs chat module 0.2.1.",
-        "es": "Every instance gets its own menu editor (next free port if the port is in use). Buttons without an action send their text to the bot like Telegram (glx-chat.X.communicate.request), no more 'does nothing' error. Needs chat module 0.2.1.",
-        "pl": "Every instance gets its own menu editor (next free port if the port is in use). Buttons without an action send their text to the bot like Telegram (glx-chat.X.communicate.request), no more 'does nothing' error. Needs chat module 0.2.1.",
-        "uk": "Every instance gets its own menu editor (next free port if the port is in use). Buttons without an action send their text to the bot like Telegram (glx-chat.X.communicate.request), no more 'does nothing' error. Needs chat module 0.2.1.",
-        "zh-cn": "Every instance gets its own menu editor (next free port if the port is in use). Buttons without an action send their text to the bot like Telegram (glx-chat.X.communicate.request), no more 'does nothing' error. Needs chat module 0.2.1."
-      },
-      "0.2.7": {
-        "de": "Link-Button unter Admin › Instanzen öffnet den Menü-Editor zuverlässig, auch mit eigener Webadresse (neues Feld „Webadresse des Editors“, z. B. für einen Reverse-Proxy). Enthält 0.2.6.",
-        "en": "Link button in Admin › Instances opens the menu editor reliably, also with your own web address (new field \"Web address of the editor\", e.g. for a reverse proxy). Includes 0.2.6.",
-        "ru": "Link button in Admin › Instances opens the menu editor reliably, also with your own web address (new field \"Web address of the editor\", e.g. for a reverse proxy). Includes 0.2.6.",
-        "pt": "Link button in Admin › Instances opens the menu editor reliably, also with your own web address (new field \"Web address of the editor\", e.g. for a reverse proxy). Includes 0.2.6.",
-        "nl": "Link button in Admin › Instances opens the menu editor reliably, also with your own web address (new field \"Web address of the editor\", e.g. for a reverse proxy). Includes 0.2.6.",
-        "fr": "Link button in Admin › Instances opens the menu editor reliably, also with your own web address (new field \"Web address of the editor\", e.g. for a reverse proxy). Includes 0.2.6.",
-        "it": "Link button in Admin › Instances opens the menu editor reliably, also with your own web address (new field \"Web address of the editor\", e.g. for a reverse proxy). Includes 0.2.6.",
-        "es": "Link button in Admin › Instances opens the menu editor reliably, also with your own web address (new field \"Web address of the editor\", e.g. for a reverse proxy). Includes 0.2.6.",
-        "pl": "Link button in Admin › Instances opens the menu editor reliably, also with your own web address (new field \"Web address of the editor\", e.g. for a reverse proxy). Includes 0.2.6.",
-        "uk": "Link button in Admin › Instances opens the menu editor reliably, also with your own web address (new field \"Web address of the editor\", e.g. for a reverse proxy). Includes 0.2.6.",
-        "zh-cn": "Link button in Admin › Instances opens the menu editor reliably, also with your own web address (new field \"Web address of the editor\", e.g. for a reverse proxy). Includes 0.2.6."
-      },
-      "0.2.6": {
-        "de": "Leere Rückmeldung (telegram-menu returnText \" \") bleibt still, kein „true“ mehr im Chat. Die Ausgabe kommt aus deinem Flow.",
-        "en": "Empty reply (telegram-menu returnText \" \") stays silent, no more \"true\" in the chat. The output comes from your flow.",
-        "ru": "Empty reply (telegram-menu returnText \" \") stays silent, no more \"true\" in the chat. The output comes from your flow.",
-        "pt": "Empty reply (telegram-menu returnText \" \") stays silent, no more \"true\" in the chat. The output comes from your flow.",
-        "nl": "Empty reply (telegram-menu returnText \" \") stays silent, no more \"true\" in the chat. The output comes from your flow.",
-        "fr": "Empty reply (telegram-menu returnText \" \") stays silent, no more \"true\" in the chat. The output comes from your flow.",
-        "it": "Empty reply (telegram-menu returnText \" \") stays silent, no more \"true\" in the chat. The output comes from your flow.",
-        "es": "Empty reply (telegram-menu returnText \" \") stays silent, no more \"true\" in the chat. The output comes from your flow.",
-        "pl": "Empty reply (telegram-menu returnText \" \") stays silent, no more \"true\" in the chat. The output comes from your flow.",
-        "uk": "Empty reply (telegram-menu returnText \" \") stays silent, no more \"true\" in the chat. The output comes from your flow.",
-        "zh-cn": "Empty reply (telegram-menu returnText \" \") stays silent, no more \"true\" in the chat. The output comes from your flow."
-      },
-      "0.2.5": {
-        "de": "Unbekannte Benutzer (z. B. Telegram-Namen) werden beim Speichern entfernt, das Menü kommt trotzdem an. Datenpunkt-Auswahl merkt sich den letzten Ordner. Wert mit true/false zum Anklicken.",
-        "en": "Unknown users (e.g. Telegram names) are removed on save, the menu still arrives. State picker remembers the last folder. Value with true/false buttons.",
-        "ru": "Unknown users (e.g. Telegram names) are removed on save, the menu still arrives. State picker remembers the last folder. Value with true/false buttons.",
-        "pt": "Unknown users (e.g. Telegram names) are removed on save, the menu still arrives. State picker remembers the last folder. Value with true/false buttons.",
-        "nl": "Unknown users (e.g. Telegram names) are removed on save, the menu still arrives. State picker remembers the last folder. Value with true/false buttons.",
-        "fr": "Unknown users (e.g. Telegram names) are removed on save, the menu still arrives. State picker remembers the last folder. Value with true/false buttons.",
-        "it": "Unknown users (e.g. Telegram names) are removed on save, the menu still arrives. State picker remembers the last folder. Value with true/false buttons.",
-        "es": "Unknown users (e.g. Telegram names) are removed on save, the menu still arrives. State picker remembers the last folder. Value with true/false buttons.",
-        "pl": "Unknown users (e.g. Telegram names) are removed on save, the menu still arrives. State picker remembers the last folder. Value with true/false buttons.",
-        "uk": "Unknown users (e.g. Telegram names) are removed on save, the menu still arrives. State picker remembers the last folder. Value with true/false buttons.",
-        "zh-cn": "Unknown users (e.g. Telegram names) are removed on save, the menu still arrives. State picker remembers the last folder. Value with true/false buttons."
-      },
-      "0.2.4": {
-        "en": "Pick states from the ioBroker folder tree (expand/collapse, names, values) plus search. Themed dropdowns that open upwards when there is no room below. Target page lists all pages indented like the page tree.",
-        "de": "Datenpunkt wählen im ioBroker-Ordnerbaum (auf-/zuklappen, Namen, Werte) plus Suche. Eigene Auswahllisten im Design, klappen nach oben auf, wenn unten kein Platz ist. Zielseite zeigt alle Seiten eingerückt wie der Seitenbaum.",
-        "ru": "Pick states from the ioBroker folder tree (expand/collapse, names, values) plus search. Themed dropdowns that open upwards when there is no room below. Target page lists all pages indented like the page tree.",
-        "pt": "Pick states from the ioBroker folder tree (expand/collapse, names, values) plus search. Themed dropdowns that open upwards when there is no room below. Target page lists all pages indented like the page tree.",
-        "nl": "Pick states from the ioBroker folder tree (expand/collapse, names, values) plus search. Themed dropdowns that open upwards when there is no room below. Target page lists all pages indented like the page tree.",
-        "fr": "Pick states from the ioBroker folder tree (expand/collapse, names, values) plus search. Themed dropdowns that open upwards when there is no room below. Target page lists all pages indented like the page tree.",
-        "it": "Pick states from the ioBroker folder tree (expand/collapse, names, values) plus search. Themed dropdowns that open upwards when there is no room below. Target page lists all pages indented like the page tree.",
-        "es": "Pick states from the ioBroker folder tree (expand/collapse, names, values) plus search. Themed dropdowns that open upwards when there is no room below. Target page lists all pages indented like the page tree.",
-        "pl": "Pick states from the ioBroker folder tree (expand/collapse, names, values) plus search. Themed dropdowns that open upwards when there is no room below. Target page lists all pages indented like the page tree.",
-        "uk": "Pick states from the ioBroker folder tree (expand/collapse, names, values) plus search. Themed dropdowns that open upwards when there is no room below. Target page lists all pages indented like the page tree.",
-        "zh-cn": "Pick states from the ioBroker folder tree (expand/collapse, names, values) plus search. Themed dropdowns that open upwards when there is no room below. Target page lists all pages indented like the page tree."
+        "ru": "Предпросмотр в редакторе сразу показывает изображение и формат после выбора. README: где использовать GLX Chat (браузер, облако, Windows, macOS, Android, iPhone).",
+        "pt": "A pré-visualização do editor mostra a imagem e o formato logo após a escolha. README: onde usar o GLX Chat (navegador, cloud, Windows, macOS, Android, iPhone).",
+        "nl": "De editorvoorbeeld toont afbeelding en opmaak direct na het kiezen. README: waar je GLX Chat gebruikt (browser, cloud, Windows, macOS, Android, iPhone).",
+        "fr": "L'aperçu de l'éditeur affiche l'image et le format dès qu'ils sont choisis. README : où utiliser GLX Chat (navigateur, cloud, Windows, macOS, Android, iPhone).",
+        "it": "L'anteprima dell'editor mostra immagine e formato subito dopo la scelta. README: dove usare GLX Chat (browser, cloud, Windows, macOS, Android, iPhone).",
+        "es": "La vista previa del editor muestra la imagen y el formato nada más elegirlos. README: dónde usar GLX Chat (navegador, nube, Windows, macOS, Android, iPhone).",
+        "pl": "Podgląd w edytorze pokazuje obraz i format od razu po wyborze. README: gdzie używać GLX Chat (przeglądarka, chmura, Windows, macOS, Android, iPhone).",
+        "uk": "Попередній перегляд у редакторі одразу показує зображення та формат після вибору. README: де використовувати GLX Chat (браузер, хмара, Windows, macOS, Android, iPhone).",
+        "zh-cn": "编辑器预览在选择后立即显示图片和格式。README：在哪里使用 GLX Chat（浏览器、云、Windows、macOS、Android、iPhone）。"
       }
     },
     "titleLang": {
@@ -156,15 +87,15 @@
     },
     "dependencies": [
       {
-        "js-controller": ">=5.0.19"
+        "js-controller": ">=6.0.11"
       },
       {
-        "glx-chat": ">=0.2.1"
+        "glx-chat": ">=0.3.0"
       }
     ],
     "globalDependencies": [
       {
-        "admin": ">=7.0.23"
+        "admin": ">=7.6.20"
       }
     ],
     "localLinks": {
